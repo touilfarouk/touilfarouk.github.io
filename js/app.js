@@ -20,7 +20,7 @@ const APP = {
       });
       navigator.serviceWorker.ready.then((registration) => {
         // .ready will never reject... just wait indefinitely
-        APP.sw = registration.active;
+        APP.sw = registration.active || registration.waiting || registration.installing;
         //save the reference to use later or use .ready again
       });
     }
@@ -61,13 +61,14 @@ const APP = {
     });
   },
   changeStatus: (ev) => {
-    // Jet Brains Mono
     //toggling between online and offline
     APP.isOnline = ev.type === 'online' ? true : false;
-    //TODO: send message to sw about being online or offline
-    navigator.serviceWorker.ready.then((registration) => {
-      registration.active.postMessage({ ONLINE: APP.isOnline });
-    });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.ready.then((registration) => {
+        const sw = registration.active || registration.waiting || registration.installing;
+        if (sw) sw.postMessage({ ONLINE: APP.isOnline });
+      });
+    }
     APP.changeDisplay();
   },
   changeDisplay: () => {
