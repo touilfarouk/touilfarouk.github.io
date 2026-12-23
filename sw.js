@@ -1,10 +1,11 @@
-const version = 26;
+const version = 27;
 const staticCache = `pwa-static-${version}`;
 const dynamicCache = `pwa-dynamic-${version}`;
 
 const cacheList = [
   '/',
   '/index.html',
+  '/contact.html',
   '/404.html',
   '/manifest.json',
   '/css/style.css',
